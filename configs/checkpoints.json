@@ -1,0 +1,10 @@
+{
+  "labeler.safetensors": {
+    "sha256": "a3bc7fb78c818132ee90acba1710bc07317c7b12cb67c53e8343d44b201bf1f7",
+    "bytes": 2177308,
+    "tensors": 24,
+    "parameters": 543809,
+    "videos": 100,
+    "steps": 3400
+  }
+}

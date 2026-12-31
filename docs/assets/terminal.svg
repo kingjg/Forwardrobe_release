@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 26" width="34" height="26">
+  <style>@media (prefers-color-scheme: dark) {g {color:#92dfbf}}</style>
+  <g transform="translate(1 1)" fill="none" color="#146b53" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1.8" y="3.6" width="20.4" height="16.8" rx="3"/>
+    <path d="m6 8.5 3.8 3.5L6 15.5M12.8 15.5H18"/>
+  </g>
+</svg>

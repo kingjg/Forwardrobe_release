@@ -1,0 +1,6 @@
+{"id":"neuman_bike","count":104,"targets":[1,12,24,35,46,58,69,80,92,103],"action":"bike","view":null}
+{"id":"neuman_citron","count":37,"targets":[1,5,9,13,17,20,24,28,32,36],"action":"citron","view":null}
+{"id":"neuman_jogging","count":102,"targets":[1,12,23,34,45,57,68,79,90,101],"action":"jogging","view":null}
+{"id":"neuman_lab","count":103,"targets":[1,12,23,35,46,57,68,80,91,102],"action":"lab","view":null}
+{"id":"neuman_parkinglot","count":42,"targets":[1,5,10,14,19,23,28,32,37,41],"action":"parkinglot","view":null}
+{"id":"neuman_seattle","count":41,"targets":[1,5,10,14,18,23,27,31,36,40],"action":"seattle","view":null}

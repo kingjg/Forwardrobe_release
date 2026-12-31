@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forwardrobe · docs/dependencies.md</title>
+<link rel="stylesheet" href="../web/readme.css">
+<script defer src="../web/viewer.js"></script>
+</head><body>
+<header><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg><div><a href="../index.html">README.md</a> &nbsp; / &nbsp; docs/dependencies.md</div></header>
+<article>
+<h1 id="installation-and-model-sources">Installation and model sources</h1>
+<p>The reference environment was Linux x86-64, Python 3.12, CUDA 12.8, PyTorch 2.7.0a0 (NVIDIA 25.02), torchvision 0.22.0a0 and gsplat 1.5.3. The tests used NVIDIA L20X GPUs. A complete run needs CUDA, BF16 support and enough GPU memory for the pretrained models. The dataset preparation command keeps several models resident at once. Training also caches subjects and target frames.</p>
+<p><code>scripts/setup.sh</code> creates a virtual environment that inherits system packages. Install a working CUDA build of PyTorch and torchvision first. The script checks out exact revisions of <a href="https://github.com/aigc3d/LHM">LHM</a>, <a href="https://github.com/facebookresearch/pytorch3d">PyTorch3D</a>, <a href="https://github.com/facebookresearch/sapiens2">Sapiens2</a>, <a href="https://github.com/XPixelGroup/BasicSR">BasicSR</a> and <a href="https://github.com/ashawkey/diff-gaussian-rasterization">diff-gaussian-rasterization</a>. BasicSR is installed without its training dependencies. This project uses headless OpenCV. gsplat builds CUDA kernels on first use.</p>
+<p>Run the commands from the project root. The default directories are <code>.venv</code>, <code>vendor</code> and <code>weights</code>. To reuse existing installations, set <code>FW_ENV</code>, <code>FW_VENDOR</code> and <code>FW_WEIGHTS</code> to their absolute paths before sourcing <code>env.sh</code>. The virtual environment must contain the compiled dependencies.</p>
+<h2 id="model-files">Model files</h2>
+<p><code>configs/pretrained.json</code> records the original URLs, sizes and SHA-256 hashes. Run <code>python scripts/download.py --check-only</code> to verify an existing installation. The LHM prior archive is also checked. VGG uses the PyTorch Hub cache. Use <code>--no-vlm</code> and a manual profile to omit Qwen2-VL for single-image inference.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://huggingface.co/3DAIGC/LHM-1B">LHM-1B</a> and <a href="https://github.com/aigc3d/LHM">LHM</a> priors</td>
+<td>Base Gaussians, Multi-HMR, SMPL-X rig and voxel weights</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/facebook/sapiens2-seg-0.4b">Sapiens2</a></td>
+<td>Body parsing and mask supervision</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/mattmdjaga/segformer_b2_clothes">SegFormer clothes</a></td>
+<td>Exposed skin and footwear cues, layered hems and temporal evaluation</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/timm/vit_base_patch16_dinov3.lvd1689m">DINOv3 ViT-B/16</a></td>
+<td>Reference image features</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct">Qwen2-VL</a></td>
+<td>Garment attributes and hem classification</td>
+</tr>
+<tr>
+<td><a href="https://github.com/richzhang/PerceptualSimilarity">LPIPS</a> with VGG16</td>
+<td>Perceptual loss and evaluation</td>
+</tr>
+</tbody></table></div>
+<p>The <a href="../index.html#animation">demos</a> include twelve UBC Fashion images, six short driving clips and seven paired animation videos. Download upstream code, body models, pretrained weights, the remaining datasets and any additional motions separately. Check each provider&#39;s terms, including <a href="https://smpl-x.is.tue.mpg.de/">SMPL-X</a> and <a href="https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md">Sapiens2</a>, before use or redistribution. Install only trusted model archives. The only bundled checkpoint is <code>checkpoints/labeler.safetensors</code>. Its SHA-256 hash is in <code>configs/checkpoints.json</code>. The downloader installs upstream dependencies. To train the optional motion model, follow <a href="training.html#motion-and-appearance">training</a>.</p>
+<p>The implementation follows the <a href="https://arxiv.org/abs/2607.29106v2">Forwardrobe paper</a> by Daisheng Jin, Shuyun Wang and Ying He and its technical and code supplements. The original supplement, third-party sources and original authors&#39; model weights are not distributed here.</p>
+
+</article>
+</body></html>

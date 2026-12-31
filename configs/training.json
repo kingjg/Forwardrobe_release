@@ -1,0 +1,64 @@
+{
+  "stages": [
+    {
+      "seed": 42,
+      "steps": 50000,
+      "lr": 1.05e-05,
+      "batch": 2,
+      "fashion_fraction": 0.68,
+      "loss": {
+        "full_rgb_weight": 0.61,
+        "foreground_rgb_weight": 1.0,
+        "garment_rgb_weight": 0.41,
+        "garment_gradient_weight": 0.022,
+        "full_lpips_weight": 0.85,
+        "garment_lpips_weight": 0.56,
+        "silhouette_weight": 0.36,
+        "nongarment_base_anchor_weight": 0.64,
+        "temporal_acceleration_weight": 25.0,
+        "spring_weight": 0.55,
+        "edge_weight": 0.22,
+        "garment_base_preservation_weight": 0.07,
+        "static_sh_anchor_weight": 0.06,
+        "static_sh_smoothness_weight": 0.01,
+        "dynamic_shading_weight": 0.35,
+        "shading_temporal_weight": 0.045,
+        "laplacian_weight": 2.0,
+        "outer_boundary_weight": 3.0,
+        "canonical_offset_anchor_weight": 1.1,
+        "skinning_anchor_weight": 0.03
+      },
+      "seam": "spread"
+    },
+    {
+      "seed": 4714,
+      "steps": 20000,
+      "batch": 2,
+      "lr": 3.3e-06,
+      "loss": {
+        "full_rgb_weight": 0.71,
+        "foreground_rgb_weight": 1.0,
+        "garment_rgb_weight": 0.4,
+        "garment_gradient_weight": 0.051,
+        "full_lpips_weight": 1.62,
+        "garment_lpips_weight": 0.76,
+        "silhouette_weight": 0.48,
+        "nongarment_base_anchor_weight": 0.48,
+        "temporal_acceleration_weight": 44.0,
+        "spring_weight": 0.46,
+        "edge_weight": 0.14,
+        "garment_base_preservation_weight": 0.13,
+        "static_sh_anchor_weight": 0.06,
+        "static_sh_smoothness_weight": 0.01,
+        "dynamic_shading_weight": 0.35,
+        "shading_temporal_weight": 0.045,
+        "laplacian_weight": 0.8,
+        "outer_boundary_weight": 3.0,
+        "canonical_offset_anchor_weight": 0.42,
+        "skinning_anchor_weight": 0.023
+      },
+      "fashion_fraction": 0.37,
+      "seam": "inference"
+    }
+  ]
+}

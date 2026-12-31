@@ -1,0 +1,39 @@
+{
+  "seam": {
+    "width": 0.25,
+    "long_width": 0.44,
+    "mass_weight": 0.78,
+    "taper": 0.24,
+    "hem_width": 0.78,
+    "hem_power": 1.72
+  },
+  "residuals": {
+    "regular": {
+      "position": 0.78,
+      "skin": 0.65,
+      "shape": 0.44,
+      "opacity": 0.76,
+      "color": 0.92,
+      "shade": 0.92,
+      "boundary": 1.0
+    },
+    "long": {
+      "position": 0.49,
+      "skin": 0.65,
+      "shape": 0.44,
+      "opacity": 0.76,
+      "color": 0.92,
+      "shade": 0.92,
+      "boundary": 1.0
+    },
+    "separate": {
+      "position": 0.34,
+      "skin": 0.65,
+      "shape": 0.273,
+      "opacity": 0.471,
+      "color": 0.92,
+      "shade": 0.92,
+      "boundary": 1.0
+    }
+  }
+}

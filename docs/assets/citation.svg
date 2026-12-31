@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 26" width="34" height="26">
+  <style>@media (prefers-color-scheme: dark) {g {color:#92dfbf}}</style>
+  <g transform="translate(1 1)" fill="none" color="#146b53" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6h7v7c0 3-2.1 5.1-5.7 6l-.8-2.4C5.4 16 6.3 14.9 6.5 13H3zM14 6h7v7c0 3-2.1 5.1-5.7 6l-.8-2.4c1.9-.6 2.8-1.7 3-3.6H14z"/>
+  </g>
+</svg>

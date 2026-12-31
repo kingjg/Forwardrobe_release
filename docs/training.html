@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forwardrobe · docs/training.md</title>
+<link rel="stylesheet" href="../web/readme.css">
+<script defer src="../web/viewer.js"></script>
+</head><body>
+<header><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg><div><a href="../index.html">README.md</a> &nbsp; / &nbsp; docs/training.md</div></header>
+<article>
+<h1 id="training">Training</h1>
+<p>The labeler uses 100 UBC Fashion references. The motion model uses those 100 videos and 190 Penn Action videos. Both phases train on the same video IDs with different frame lists. The lists in <code>configs/splits</code> contain zero-based targets and frame counts. Frame zero is reserved for the source image. The two motion phases use 7,281 and 9,158 target frames respectively.</p>
+<h2 id="data">Data</h2>
+<ol>
+<li>Put the original <a href="https://huggingface.co/datasets/tsaiyue/ubc_fashion">UBC Fashion</a> MP4 files under <code>data/ubc</code>. Keep the original filenames.</li>
+<li>For <a href="https://dreamdragon.github.io/PennAction/">Penn Action</a>, the converter reads the <a href="https://huggingface.co/datasets/dronefreak/Penn-Action/tree/7f316373c04c2fcbcc5eaf269554544e241ed835">Parquet metadata and uncompressed frame archives</a>. Place <code>train.parquet</code>, <code>test.parquet</code>, <code>train-*.tar</code> and <code>test-*.tar</code> under <code>data/robust/penn</code>. Run <code>python scripts/convert.py penn --workers 4</code>. This writes 512-pixel FFV1 crops under <code>data/tracks</code>.</li>
+<li>The manifest builder resolves video IDs and checks frame counts. Use a new run directory for each manifest. If using different video files, use <code>python -m forwardrobe.data --help</code> to create a seeded split.</li>
+</ol>
+<h2 id="gaussian-labeling">Gaussian labeling</h2>
+<pre><code class="language-bash">source env.sh
+python scripts/manifest.py labeler --run runs/labels
+python -m forwardrobe.prepare --run runs/labels --labeler-only
+python -m forwardrobe.label --run runs/labels --fit --steps 3400
+</code></pre>
+<p>The labeler projects DINOv3 features and segmentation cues from the source and two canonical views. Two graph updates use eight nearest neighbors per Gaussian. The mask loss combines binary cross-entropy, Dice loss and a consensus term. The saved weights are in <code>runs/labels/labeler.safetensors</code>. The following commands use this file. To use the release labeler instead, change the checkpoint path to <code>checkpoints/labeler.safetensors</code>.</p>
+<h2 id="motion-and-appearance">Motion and appearance</h2>
+<pre><code class="language-bash">python scripts/manifest.py train1 --run runs/train1
+python -m forwardrobe.prepare --run runs/train1 --preset spread --checkpoint runs/labels/labeler.safetensors
+python -m forwardrobe.train --run runs/train1 --output runs/phase1
+
+python scripts/manifest.py train2 --run runs/train2
+python -m forwardrobe.prepare --run runs/train2 --preset inference --checkpoint runs/labels/labeler.safetensors
+python -m forwardrobe.train --run runs/train2 --phase 2 --initial runs/phase1/dynamic.safetensors \
+  --output runs/phase2
+</code></pre>
+<p>Phase one trains the static color head for 5,000 steps, the dynamic branches for 35,000 and the joint model for 10,000. Phase two restarts AdamW and trains jointly for another 20,000 steps with cosine decay. Each step accumulates gradients over two sampled frames. Fashion video sampling probabilities are 0.68 and 0.37. Sports clips are sampled uniformly by action, then by video. The later phase adds targets from underrepresented poses and uses the final hem profile. Loss coefficients and seeds are in <code>configs/training.json</code>.</p>
+<p>Use <code>--steps 4</code> to exercise the three stages on a small run. Set <code>--avatars</code> and <code>--cache</code> to reduce GPU cache sizes. Resume an interrupted phase with the same arguments and <code>--resume</code>. Training checkpoints include optimizer and sampler state. The motion model is optional. To enable it after training, pass <code>--dynamic --checkpoint runs/phase2/dynamic.safetensors</code> to animation or evaluation. Keep the garment labeler available for new subjects.</p>
+<p>The motion model used in the <a href="benchmark.html">full-model benchmarks</a> was trained before the LHM body-orientation constraint was restored in evaluation. The train and evaluation paths preserve that distinction. Predicted labels and body poses introduce noise. CUDA scatter reductions, mixed precision, batching and upstream model versions can affect exact results.</p>
+
+</article>
+</body></html>

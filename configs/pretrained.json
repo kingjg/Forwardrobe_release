@@ -1,0 +1,122 @@
+{
+  "weights/LHM_prior_model.tar": {
+    "url": "https://virutalbuy-public.oss-cn-hangzhou.aliyuncs.com/share/aigc3d/data/LHM/LHM_prior_model.tar",
+    "bytes": 18818365440,
+    "sha256": "b3b4d9e34ce41f96a92420fadb5addb5f62ceaf2f64d99f8afa9acf955498fa6"
+  },
+  "weights/dinov3_base.safetensors": {
+    "url": "https://huggingface.co/timm/vit_base_patch16_dinov3.lvd1689m/resolve/main/model.safetensors",
+    "bytes": 342579728,
+    "sha256": "1f9ed8a2378d65e24bb710ba522ac9fa7be4e036d7aefb4384ce022833926332"
+  },
+  "weights/LHM-1B/config.json": {
+    "url": "https://huggingface.co/3DAIGC/LHM-1B/resolve/main/config.json",
+    "bytes": 1221,
+    "sha256": "facc8e29820aebc1e5ae8ecafead134472c4234cb71befa6c69a2b42809f91d7"
+  },
+  "weights/LHM-1B/model.safetensors": {
+    "url": "https://huggingface.co/3DAIGC/LHM-1B/resolve/main/model.safetensors",
+    "bytes": 6852462632,
+    "sha256": "155d34d110a8a3a29aeb8d9839d7f306f886a7553536eb98fdb787a362570fa4"
+  },
+  "weights/sapiens2-seg-0.4b/sapiens2_0.4b_seg.safetensors": {
+    "url": "https://huggingface.co/facebook/sapiens2-seg-0.4b/resolve/main/sapiens2_0.4b_seg.safetensors",
+    "bytes": 1626451404,
+    "sha256": "b85fdb50b7d6123a967d5ee4a505e222baff8d2f7ad6bbf353578c1a61dfbac9"
+  },
+  "weights/segformer_b2_clothes/model.safetensors": {
+    "url": "https://huggingface.co/mattmdjaga/segformer_b2_clothes/resolve/main/model.safetensors",
+    "bytes": 109493236,
+    "sha256": "8f86fd90c567afd4370b3cc3a7e81ed767a632b2832a738331af660acc0c4c68"
+  },
+  "weights/segformer_b2_clothes/config.json": {
+    "url": "https://huggingface.co/mattmdjaga/segformer_b2_clothes/resolve/main/config.json",
+    "bytes": 1727,
+    "sha256": "4b5127ca00fe61187b6cc6c232c9e19326ed228683f8f5c221790be9cc196a6e"
+  },
+  "weights/segformer_b2_clothes/preprocessor_config.json": {
+    "url": "https://huggingface.co/mattmdjaga/segformer_b2_clothes/resolve/main/preprocessor_config.json",
+    "bytes": 271,
+    "sha256": "a608e3a47dcfba8dc052a766babb4b6c963285ab4f176bc6c1eb2b257fd3ad93"
+  },
+  "weights/Qwen2-VL-7B-Instruct/LICENSE": {
+    "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/resolve/main/LICENSE",
+    "bytes": 11343,
+    "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+  },
+  "weights/Qwen2-VL-7B-Instruct/config.json": {
+    "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/resolve/main/config.json",
+    "bytes": 1197,
+    "sha256": "4745aaba24756172765cb804b86512792202df6c65ac28989355971bbb27649c"
+  },
+  "weights/Qwen2-VL-7B-Instruct/chat_template.json": {
+    "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/resolve/main/chat_template.json",
+    "bytes": 1050,
+    "sha256": "ad60d90252ed0b0705ba14e2d0ad0fec0beac1ea955642b54059b36052d8bc96"
+  },
+  "weights/Qwen2-VL-7B-Instruct/generation_config.json": {
+    "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/resolve/main/generation_config.json",
+    "bytes": 244,
+    "sha256": "85fb0349cef993fe7d1cab4baa61c81a42326c3a549dc220fcecb43e6eea3413"
+  },
+  "weights/Qwen2-VL-7B-Instruct/merges.txt": {
+    "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/resolve/main/merges.txt",
+    "bytes": 1671839,
+    "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+  },
+  "weights/Qwen2-VL-7B-Instruct/model.safetensors.index.json": {
+    "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/resolve/main/model.safetensors.index.json",
+    "bytes": 56470,
+    "sha256": "4cb1cbc47a33f4b18226b5d938127227cbdcb21bf0448f78aa665e3dbe7f15d6"
+  },
+  "weights/Qwen2-VL-7B-Instruct/preprocessor_config.json": {
+    "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/resolve/main/preprocessor_config.json",
+    "bytes": 347,
+    "sha256": "b5eaad0c2815f07631535dcc58f3c462b0d73693638ad21d19f3c50820eae1cc"
+  },
+  "weights/Qwen2-VL-7B-Instruct/tokenizer.json": {
+    "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/resolve/main/tokenizer.json",
+    "bytes": 7029741,
+    "sha256": "cb63a0a23eef3d5b01063a9880a1925a65aaf4d1591d519910ee3527852950a0"
+  },
+  "weights/Qwen2-VL-7B-Instruct/tokenizer_config.json": {
+    "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/resolve/main/tokenizer_config.json",
+    "bytes": 4190,
+    "sha256": "ff5c4fd898fe8c39591eb70e5d39d2782802d4204d6ae9ba1223252f354842a0"
+  },
+  "weights/Qwen2-VL-7B-Instruct/vocab.json": {
+    "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/resolve/main/vocab.json",
+    "bytes": 2776833,
+    "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "weights/Qwen2-VL-7B-Instruct/model-00001-of-00005.safetensors": {
+    "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/resolve/main/model-00001-of-00005.safetensors",
+    "bytes": 3898649896,
+    "sha256": "eab4f4dc1abf860794c98ce3759b4ace1059fc0fc041ede76b88988b3557c132"
+  },
+  "weights/Qwen2-VL-7B-Instruct/model-00002-of-00005.safetensors": {
+    "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/resolve/main/model-00002-of-00005.safetensors",
+    "bytes": 3864726320,
+    "sha256": "0546b7cd070ff239de0f61a28770de6a0ac517ad313071e151653e38911ffb25"
+  },
+  "weights/Qwen2-VL-7B-Instruct/model-00003-of-00005.safetensors": {
+    "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/resolve/main/model-00003-of-00005.safetensors",
+    "bytes": 3864726424,
+    "sha256": "11368ea1e9c0039ca54012a74ac32d543a9e9d980b2d0ad7e93af0341ace1fe6"
+  },
+  "weights/Qwen2-VL-7B-Instruct/model-00004-of-00005.safetensors": {
+    "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/resolve/main/model-00004-of-00005.safetensors",
+    "bytes": 3864733680,
+    "sha256": "381e110d74db594cc24956af0e74a01ae02104497113a78926990c5bd1f395f6"
+  },
+  "weights/Qwen2-VL-7B-Instruct/model-00005-of-00005.safetensors": {
+    "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/resolve/main/model-00005-of-00005.safetensors",
+    "bytes": 1089994880,
+    "sha256": "e76ec4dc2e7c0dcbe3432e58fae08e62204a2ef2323069d85c8fa0affb87332a"
+  },
+  "vgg16": {
+    "url": "https://download.pytorch.org/models/vgg16-397923af.pth",
+    "bytes": 553433881,
+    "sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0"
+  }
+}

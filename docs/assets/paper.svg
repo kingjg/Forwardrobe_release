@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="86" height="27" viewBox="0 0 86 27" role="img" aria-label="Paper">
+  <title>Paper</title>
+  <defs>
+    <linearGradient id="ink" x2="0" y2="1"><stop stop-color="#555c66"/><stop offset="1" stop-color="#373d47"/></linearGradient>
+    <linearGradient id="fill" x2="0" y2="1"><stop stop-color="#32a469"/><stop offset="1" stop-color="#157a50"/></linearGradient>
+    <clipPath id="outline"><rect width="86" height="27" rx="4"/></clipPath>
+  </defs>
+  <g clip-path="url(#outline)">
+    <path d="M0 0h28v27H0z" fill="url(#ink)"/>
+    <path d="M27 0H86v27H27z" fill="url(#fill)"/>
+    <path d="M0 1H86" stroke="#fff" stroke-opacity=".16"/>
+  </g>
+  <g transform="translate(5 5) scale(0.70833)" fill="none" color="#ffffff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 2.3H14l5.1 5v14.4H5.5zM14 2.8v5h4.8M8.8 11h6.8m-6.8 3.3h6.8m-6.8 3.3h4.5"/></g>
+  <g transform="translate(37.00 18) scale(0.0138 -0.0138)" fill="#ffffff">
+    <path transform="translate(0)" d="M633 503C633 649 550 729 398 729H76V0H226V260H413C547 260 633 355 633 503ZM483 494C483 420 446 385 366 385H226V604H366C446 604 483 569 483 494Z"/>
+    <path transform="translate(666)" d="M524 0V17C499 40 492 55 492 83V383C492 493 417 549 271 549C125 549 49 487 40 362H175C182 418 205 436 274 436C328 436 355 418 355 382C355 325 313 331 243 319L187 309C80 290 28 244 28 146C28 41 102 -9 192 -9C252 -9 307 17 356 68C356 40 359 16 372 0ZM355 231C355 150 315 104 244 104C197 104 168 122 168 162C168 203 190 218 248 229L296 238C333 245 339 247 355 255Z"/>
+    <path transform="translate(1221)" d="M574 270C574 430 489 549 348 549C280 549 232 520 198 460V540H58V-218H198V72C232 12 280 -9 348 -9C478 -9 574 106 574 270ZM434 268C434 170 385 108 316 108C246 108 198 169 198 270C198 371 246 432 316 432C387 432 434 371 434 268Z"/>
+    <path transform="translate(1831)" d="M525 250C525 436 431 549 272 549C117 549 22 444 22 263C22 90 116 -9 269 -9C390 -9 488 46 519 152H381C369 113 325 98 274 98C208 98 166 128 162 233H524ZM379 326H164C173 401 208 442 270 442C330 442 372 403 379 326Z"/>
+    <path transform="translate(2386)" d="M370 406V548C362 549 357 549 353 549C289 549 233 507 203 434V540H63V0H203V287C203 369 244 410 326 410C341 410 351 409 370 406Z"/>
+  </g>
+</svg>
