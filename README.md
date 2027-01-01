@@ -35,12 +35,12 @@ https://github.com/user-attachments/assets/888cb511-a939-4ddf-995e-6e72eca9b5ab
 </td>
 </tr>
 <tr>
-<td width="50%" data-demo="marine-mimo1" aria-label="Blue striped hem · MIMO 1">
+<td width="50%" valign="bottom" data-demo="marine-mimo1" aria-label="Blue striped hem · MIMO 1">
 
 https://github.com/user-attachments/assets/f653a334-53dc-4bad-955e-9b891b5a3115
 
 </td>
-<td width="50%" data-demo="garden-taiji" aria-label="Botanical print · Taiji">
+<td width="50%" valign="bottom" data-demo="garden-taiji" aria-label="Botanical print · Taiji">
 
 https://github.com/user-attachments/assets/7acf83e4-2961-4a6d-b3df-78e6ffa830a9
 
@@ -57,12 +57,12 @@ https://github.com/user-attachments/assets/b6bea648-c6ba-456f-ba53-0e9fcd6e1d40
 </td>
 </tr>
 <tr>
-<td width="50%" data-demo="iris-mimo1" aria-label="Blue floral · MIMO 1">
+<td width="50%" valign="bottom" data-demo="iris-mimo1" aria-label="Blue floral · MIMO 1">
 
 https://github.com/user-attachments/assets/6476c86c-5511-4ddf-affb-da55a14d8bd5
 
 </td>
-<td width="50%" data-demo="blush-mimo1" aria-label="Blush print gown · MIMO 1">
+<td width="50%" valign="bottom" data-demo="blush-mimo1" aria-label="Blush print gown · MIMO 1">
 
 https://github.com/user-attachments/assets/31866073-1983-4b7b-9f9b-8ba6d48f24f1
 
