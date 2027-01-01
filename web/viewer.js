@@ -60,7 +60,7 @@
     parent.append(button);
     return button;
   }
-  let opener, inline, media, zoom = 1;
+  let opener, media, zoom = 1;
   const less = control(tools, 'minus','Zoom out', () => resize(zoom / 1.5));
   const fit = control(tools, 'fit','Fit image', () => resize(1));
   const more = control(tools, 'plus','Zoom in', () => resize(zoom * 1.5));
@@ -97,15 +97,12 @@
   const players = new Set();
   const resume = new Set();
   function play(video) { video.play().catch(() => {}); }
-  function preview(trigger, url, label, player = null) {
+  function preview(trigger, url, label) {
     if (dialog.open) return;
     opener = trigger;
-    inline = player;
     const video = /\.mp4(?:[?#]|$)/i.test(url);
-    const start = player ? player.currentTime : 0;
-    const shouldPlay = !player || !player.paused;
     for (const v of players) {
-      if (!v.paused && v !== player) resume.add(v);
+      if (!v.paused) resume.add(v);
       v.pause();
     }
     title.textContent = label;
@@ -114,10 +111,8 @@
     const item = media;
     if (video) {
       item.controls = item.playsInline = item.loop = true;
-      item.muted = player ? player.muted : true;
-      item.playbackRate = player ? player.playbackRate : 1;
+      item.muted = true;
       item.setAttribute('aria-label', label);
-      if (start) item.onloadedmetadata = () => { item.currentTime = start; };
     } else {
       item.alt = label;
       item.onload = () => { if (media === item) resize(1); };
@@ -130,7 +125,7 @@
     maximize(false);
     dialog.showModal();
     item.src = url;
-    if (video && shouldPlay) play(item);
+    if (video) play(item);
   }
   dialog.addEventListener('click', e => {
     if (e.target !== dialog) return;
@@ -139,85 +134,64 @@
   });
   dialog.addEventListener('close', () => {
     if (media instanceof HTMLVideoElement) {
-      const wasPlaying = !media.paused;
       media.pause();
-      if (inline && media.readyState > 0) {
-        if (wasPlaying) resume.add(inline);
-        inline.currentTime = media.currentTime;
-        inline.playbackRate = media.playbackRate;
-        inline.muted = media.muted;
-      }
       media.removeAttribute('src');
       media.load();
     }
     stage.replaceChildren();
-    media = inline = null;
+    media = null;
     opener?.focus({preventScroll:true});
     for (const v of resume) if (v.getBoundingClientRect().bottom > 0 && v.getBoundingClientRect().top < innerHeight) play(v);
     resume.clear();
   });
   window.addEventListener('resize', () => { if (dialog.open && media instanceof HTMLImageElement) resize(1); });
 
-  // Start comparisons only when visible. Respect a manual pause, including after a close.
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const auto = new WeakSet();
+  // Playback starts on user input. Scrolling back never restarts a paused clip.
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       const v = entry.target;
-      if (entry.intersectionRatio >= .25) {
-        if (auto.has(v) && !dialog.open && !reducedMotion.matches) { auto.delete(v); play(v); }
-      } else if (!v.paused && document.fullscreenElement !== v) {
-        auto.add(v);
-        v.pause();
-      }
+      if (!entry.isIntersecting && document.fullscreenElement !== v) v.pause();
     }
-  }, {threshold:[0, .25]});
+  });
 
-  // Keep the original WebP links in Markdown and for browsers without scripting.
-  const groups = [...article.querySelectorAll('p')].filter(p => p.querySelector('a[href$=".mp4"] img'));
+  // Add reference photos and leave playback and fullscreen to the native controls.
+  const groups = [...article.querySelectorAll('p')].filter(p => p.querySelector('video'));
   for (const group of groups) {
     const grid = document.createElement('div');
     grid.className = 'gallery';
-    for (const link of group.querySelectorAll('a[href$=".mp4"]')) {
-      const key = link.getAttribute('href').split('/').pop().slice(0, -4);
+    for (const video of group.querySelectorAll('video')) {
+      const key = video.getAttribute('src').split('/').pop().slice(0, -4);
+      const fallback = video.nextElementSibling;
       const name = clips[key] || key;
       const garment = key.split('-')[0];
       const figure = document.createElement('figure');
-      figure.innerHTML = '<div class="comparison">' +
-        '<span>Reference</span><span>LHM-1B</span><span>Forwardrobe</span>' +
-        '<a class="reference"><img loading="lazy" width="720" height="940" alt=""></a>' +
-        '<video controls playsinline muted loop preload="metadata" width="2048" height="1024"></video>' +
-        '</div><figcaption></figcaption>';
-      const video = figure.querySelector('video');
-      video.setAttribute('aria-label', name + ', LHM-1B and Forwardrobe');
-      video.muted = true;
-      video.src = link.getAttribute('href');
-      const caption = figure.querySelector('figcaption');
+      figure.className = 'comparison';
+      figure.innerHTML = '<span>Reference</span><span>LHM-1B</span><span>Forwardrobe</span>' +
+        '<a class="reference"><img loading="lazy" width="720" height="940" alt=""></a>';
+      figure.append(video);
       const photo = figure.querySelector('.reference');
       photo.href = 'demo/images/'+garment+'.png';
       photo.title = 'View reference image';
       photo.setAttribute('aria-label', 'View reference image for '+name);
       photo.querySelector('img').src = photo.href;
-      caption.append(name);
-      const open = control(caption,'expand','Enlarge '+name, () => preview(open, video.src, name, video), 'Enlarge');
-      open.className = 'expand';
-      video.addEventListener('error', () => {
-        figure.querySelector('.comparison').replaceWith(link);
-        open.remove();
+      function showFallback() {
+        if (!fallback?.matches('picture')) return;
+        fallback.hidden = false;
+        figure.classList.remove('comparison');
+        figure.replaceChildren(fallback);
         observer.unobserve(video);
         players.delete(video);
-      }, {once:true});
+      }
       players.add(video);
-      auto.add(video);
+      video.addEventListener('play', () => {
+        for (const other of players) if (other !== video) other.pause();
+      });
       observer.observe(video);
+      if (video.error) showFallback();
+      else video.addEventListener('error', showFallback, {once:true});
       grid.append(figure);
     }
     group.replaceWith(grid);
-  }
-  const note = article.querySelector('.gallery + p sub');
-  if (note) {
-    note.textContent = 'Select a reference image for a closer look. Use Enlarge to view a comparison at full size.';
-    note.className = 'caption';
   }
   for (const link of article.querySelectorAll('a[href]')) {
     if (/\.(mp4|png|jpe?g|webp|gif|avif)(?:[?#]|$)/i.test(link.getAttribute('href'))) link.setAttribute('aria-haspopup','dialog');

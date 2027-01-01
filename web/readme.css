@@ -19,7 +19,7 @@ td,th { border:1px solid #d1d9e0; padding:6px 12px }
 td a[aria-haspopup="dialog"] { display:inline-block; white-space:nowrap; padding:3px 0 }
 tr:nth-child(even),pre { background:#f6f8fa }
 blockquote { margin:0 0 16px; padding:0 1em; color:#59636e; border-left:.25em solid #d1d9e0 }
-img { max-width:100%; vertical-align:middle }
+img,video { max-width:100%; vertical-align:middle }
 code { background:#818b981f; padding:.2em .4em; border-radius:6px; font:85% Consolas,monospace }
 pre { padding:16px; border-radius:6px; overflow:auto }
 pre code { background:none; padding:0; font-size:13.6px }
@@ -40,19 +40,15 @@ figure:first-child { grid-column:1/-1 }
 .reference:focus-visible { outline-offset:-3px }
 .reference img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding-block:7% }
 .comparison video { display:block; grid-column:span 2; min-width:0; width:100%; height:auto; aspect-ratio:2; background:white }
-figcaption { display:flex; align-items:center; padding:7px 10px; gap:8px; font-size:13px; font-weight:600; color:#1f3330; border-top:1px solid #e3e8e6 }
-figcaption .expand, .tools button { display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:13px; font-weight:600; border-radius:6px; min-height:34px; padding:0 10px; white-space:nowrap }
-figcaption .expand { margin-left:auto; color:#14624f; background:#edf7f3 }
-figcaption .expand:hover { background:#d5eee5 }
-.expand svg,.tools svg { width:17px; height:17px; flex-shrink:0 }
-.caption { font-size:13px; color:#59636e }
+.gallery picture img { display:block; width:100% }
+.tools svg { width:17px; height:17px; flex-shrink:0 }
 html:has(dialog[open]) { overflow:hidden }
 dialog { color:white; background:#14191e; border:none; padding:0; width:min(94vw,1440px); max-width:100vw; max-height:100dvh; border-radius:12px; box-shadow:0 12px 60px #0006; overflow:hidden }
 dialog::backdrop { background:rgb(8 14 20 / 78%) }
 dialog[open] { display:flex; flex-direction:column }
 .tools { display:flex; gap:6px; align-items:center; padding:10px 12px; flex:none; background:#1f262c }
 .tools strong { margin:0 auto 0 4px; min-width:0; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; font-size:14px; font-weight:600 }
-.tools button { min-width:36px; background:#343d44; min-height:36px }
+.tools button { display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:13px; font-weight:600; border-radius:6px; min-width:36px; min-height:36px; padding:0 10px; white-space:nowrap; background:#343d44 }
 .tools button:hover:not(:disabled) { background:#4a555e }
 .tools .close { background:white; color:#17232a }
 .tools .close:hover { background:#d9eae5!important }
@@ -78,6 +74,4 @@ dialog.maximized { width:100vw; height:100dvh; margin:0; border-radius:0 }
 }
 @media(max-width:420px) {
  .tools .close span { display:none }
- figcaption { padding:6px; font-size:12px; gap:3px }
- figcaption .expand { padding:0 7px }
 }
