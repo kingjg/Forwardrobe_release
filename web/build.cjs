@@ -11,10 +11,29 @@ function pageName(file) {
   return file === 'README.md' ? 'index.html' : file.replace(/\.md$/, '.html');
 }
 
+// GitHub plays the uploaded comparisons. The offline viewer uses the bundled
+// videos and reference photos so it keeps working without a network connection.
+function localGallery(table) {
+  const demos = [...table.matchAll(/data-demo="([\w-]+)" aria-label="([^"]+)"/g)];
+  if (demos.length !== 3) throw new Error('Expected three comparisons per gallery');
+  const players = demos.map(([, key, label], i) => {
+    const video = 'demo/comparisons/'+key+'.mp4';
+    const poster = 'demo/previews/'+key+'.webp';
+    const photo = 'demo/images/'+key.split('-')[0]+'.png';
+    for (const file of [video, poster, photo]) {
+      if (!fs.existsSync(path.join(root, file))) throw new Error('Missing demo asset '+file);
+    }
+    return `  <video src="${video}" controls playsinline muted loop preload="metadata" width="${i ? 417 : 830}" aria-label="${label}, LHM-1B and Forwardrobe"></video>
+  <picture hidden><img loading="lazy" src="${poster}" alt="${label}. From left to right, the reference photo, LHM-1B and Forwardrobe." width="${i ? '49%' : '100%'}"></picture>${i ? '' : '<br>'}`;
+  });
+  return ['<p align="center">', ...players, '</p>'].join('\n');
+}
+
 for (const page of pages) {
   const dir = path.posix.dirname(page);
   const prefix = dir === '.' ? '' : '../';
-  const source = fs.readFileSync(path.join(root, page), 'utf8');
+  const source = fs.readFileSync(path.join(root, page), 'utf8')
+    .replace(/<table data-comparisons>[\s\S]*?<\/table>/g, localGallery);
   const body = marked.parse(source)
     .replace(/<h([1-6])>(.*?)<\/h\1>/g, (_, n, title) => {
       const id = title.replace(/<[^>]+>/g, '').trim().toLowerCase()

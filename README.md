@@ -26,23 +26,49 @@ Each pair uses the same LHM-1B avatar, motion and camera. Watch the hem as the l
   <a href="#motion-transfer">Motion transfer</a> &nbsp;·&nbsp; <a href="#driving-videos">Driving videos</a>
 </p>
 
-<p align="center">
-  <video src="demo/comparisons/floral-taiji.mp4" controls playsinline muted loop preload="metadata" width="830" aria-label="Floral dress · Taiji, LHM-1B and Forwardrobe"></video>
-  <picture hidden><img loading="lazy" src="demo/previews/floral-taiji.webp" alt="Taiji with a floral dress. The input is on the left. LHM-1B splits the print between the legs, while Forwardrobe keeps the hem connected." width="100%"></picture><br>
-  <video src="demo/comparisons/marine-mimo1.mp4" controls playsinline muted loop preload="metadata" width="417" aria-label="Blue striped hem · MIMO 1, LHM-1B and Forwardrobe"></video>
-  <picture hidden><img loading="lazy" src="demo/previews/marine-mimo1.webp" alt="A cobalt blue dress with a striped hem during the MIMO 1 side step, shown with LHM-1B and Forwardrobe" width="49%"></picture>
-  <video src="demo/comparisons/garden-taiji.mp4" controls playsinline muted loop preload="metadata" width="417" aria-label="Botanical print · Taiji, LHM-1B and Forwardrobe"></video>
-  <picture hidden><img loading="lazy" src="demo/previews/garden-taiji.webp" alt="A purple floral dress in a low Taiji stance, shown with LHM-1B and Forwardrobe" width="49%"></picture>
-</p>
+<table data-comparisons>
+<tr>
+<td colspan="2" data-demo="floral-taiji" aria-label="Floral dress · Taiji">
 
-<p align="center">
-  <video src="demo/comparisons/rose-mimo6.mp4" controls playsinline muted loop preload="metadata" width="830" aria-label="Rose gown · MIMO 6, LHM-1B and Forwardrobe"></video>
-  <picture hidden><img loading="lazy" src="demo/previews/rose-mimo6.webp" alt="A rose gown during the MIMO 6 running jump, shown with the input and both renders" width="100%"></picture><br>
-  <video src="demo/comparisons/iris-mimo1.mp4" controls playsinline muted loop preload="metadata" width="417" aria-label="Blue floral · MIMO 1, LHM-1B and Forwardrobe"></video>
-  <picture hidden><img loading="lazy" src="demo/previews/iris-mimo1.webp" alt="Blue floral print during a MIMO 1 side step" width="49%"></picture>
-  <video src="demo/comparisons/blush-mimo1.mp4" controls playsinline muted loop preload="metadata" width="417" aria-label="Blush print gown · MIMO 1, LHM-1B and Forwardrobe"></video>
-  <picture hidden><img loading="lazy" src="demo/previews/blush-mimo1.webp" alt="A pink gown with a patterned hem during the MIMO 1 side kick, shown with LHM-1B and Forwardrobe" width="49%"></picture>
-</p>
+https://github.com/user-attachments/assets/888cb511-a939-4ddf-995e-6e72eca9b5ab
+
+</td>
+</tr>
+<tr>
+<td width="50%" data-demo="marine-mimo1" aria-label="Blue striped hem · MIMO 1">
+
+https://github.com/user-attachments/assets/f653a334-53dc-4bad-955e-9b891b5a3115
+
+</td>
+<td width="50%" data-demo="garden-taiji" aria-label="Botanical print · Taiji">
+
+https://github.com/user-attachments/assets/7acf83e4-2961-4a6d-b3df-78e6ffa830a9
+
+</td>
+</tr>
+</table>
+
+<table data-comparisons>
+<tr>
+<td colspan="2" data-demo="rose-mimo6" aria-label="Rose gown · MIMO 6">
+
+https://github.com/user-attachments/assets/b6bea648-c6ba-456f-ba53-0e9fcd6e1d40
+
+</td>
+</tr>
+<tr>
+<td width="50%" data-demo="iris-mimo1" aria-label="Blue floral · MIMO 1">
+
+https://github.com/user-attachments/assets/6476c86c-5511-4ddf-affb-da55a14d8bd5
+
+</td>
+<td width="50%" data-demo="blush-mimo1" aria-label="Blush print gown · MIMO 1">
+
+https://github.com/user-attachments/assets/31866073-1983-4b7b-9f9b-8ba6d48f24f1
+
+</td>
+</tr>
+</table>
 
 ## <img src="docs/assets/setup.svg" alt="" width="34" height="26">Setup
 
@@ -97,17 +123,17 @@ To reuse the avatar from the [quick start](#quick-start), replace `--image "demo
 
 | Image | Take | Full video | Garment | UBC Fashion ID | Preview frames |
 | --- | --- | --- | --- | --- | ---: |
-| [floral](demo/images/floral.png) | `taiji` | [14.7 s](demo/comparisons/floral-taiji.mp4) | Black and white floral | `915AFYiy5HS` | 3–53 |
-| [marine](demo/images/marine.png) | `mimo1` | [2.5 s](demo/comparisons/marine-mimo1.mp4) | Blue striped hem | `A15VEzukScS` | 0–47 |
-| [garden](demo/images/garden.png) | `taiji` | [14.7 s](demo/comparisons/garden-taiji.mp4) | Botanical print | `A1gVq1bGsKS` | 303–368 |
-| [rose](demo/images/rose.png) | `mimo6` | [15.8 s](demo/comparisons/rose-mimo6.mp4) | Rose gown | `A11UTfKe+tS` | 198–253 |
-| [iris](demo/images/iris.png) | `mimo1` | [2.5 s](demo/comparisons/iris-mimo1.mp4) | Blue floral | `A1TfaqtPn1S` | 0–47 |
-| [blush](demo/images/blush.png) | `mimo1` | [2.5 s](demo/comparisons/blush-mimo1.mp4) | Blush print gown | `A1Oxt4PlX5S` | 0–47 |
+| [floral](demo/images/floral.png) | `taiji` | [14.7 s](demo/comparisons/floral-taiji.mp4) | Black and white floral | `915AFYiy5HS` | 0–440 |
+| [marine](demo/images/marine.png) | `mimo1` | [2.5 s](demo/comparisons/marine-mimo1.mp4) | Blue striped hem | `A15VEzukScS` | 0–75 |
+| [garden](demo/images/garden.png) | `taiji` | [14.7 s](demo/comparisons/garden-taiji.mp4) | Botanical print | `A1gVq1bGsKS` | 0–440 |
+| [rose](demo/images/rose.png) | `mimo6` | [15.8 s](demo/comparisons/rose-mimo6.mp4) | Rose gown | `A11UTfKe+tS` | 0–473 |
+| [iris](demo/images/iris.png) | `mimo1` | [2.5 s](demo/comparisons/iris-mimo1.mp4) | Blue floral | `A1TfaqtPn1S` | 0–75 |
+| [blush](demo/images/blush.png) | `mimo1` | [2.5 s](demo/comparisons/blush-mimo1.mp4) | Blush print gown | `A1Oxt4PlX5S` | 0–75 |
 | [bands](demo/images/bands.png) | `mimo1` | [2.5 s](demo/comparisons/bands-mimo1.mp4) | Black and white striped hem | `A16GrHceHTS` | 0–47 |
 
 The [project page](https://kingjg.github.io/Forwardrobe/#demos) pairs the floral dress with the [black and white striped hem](demo/previews/bands-mimo1.webp). Use `image=bands` and `take=mimo1` to reproduce the second example.
 
-The [floral dress preview](#animation) opens on the pose from [Figure 4](https://arxiv.org/pdf/2607.29106v2#page=6). Frame 3 corresponds to `00042.json` in the Taiji sequence. Frame ranges are zero-based and inclusive.
+Frame 3 of the [floral dress preview](#animation) shows the pose from [Figure 4](https://arxiv.org/pdf/2607.29106v2#page=6) and corresponds to `00042.json` in the Taiji sequence. Frame ranges are zero-based and inclusive.
 
 ### <img src="docs/assets/driving.svg" alt="" width="30" height="23">Driving videos
 
